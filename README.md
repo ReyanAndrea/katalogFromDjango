@@ -30,25 +30,31 @@ TechKatalog adalah website katalog produk teknologi sederhana yang dibangun meng
 
 ## Cara Menjalankan
 
-### 1. Install Django
+### 1. Clone Repository Ini
+
+```bash
+git clone https://github.com/ReyanAndrea/katalogFromDjango.git
+```
+
+### 2. Install Django
 
 ```bash
 pip install django
 ```
 
-### 2. Masuk ke folder project
+### 3. Masuk ke folder project
 
 ```bash
 cd katalogFromDjango
 ```
 
-### 3. Jalankan server
+### 4. Jalankan server
 
 ```bash
 python manage.py runserver
 ```
 
-### 4. Buka browser
+### 5. Buka browser
 
 ```
 http://127.0.0.1:8000/
