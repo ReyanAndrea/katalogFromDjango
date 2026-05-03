@@ -1,0 +1,199 @@
+{% extends 'katalog/base.html' %}
+
+{% block title %}Kontak — TechKatalog{% endblock %}
+
+{% block content %}
+<style>
+    .kontak-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        padding-bottom: 80px;
+    }
+    .kontak-info {}
+    .kontak-info h2 {
+        font-family: 'Syne', sans-serif;
+        font-size: 1.1rem; font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase; letter-spacing: 0.08em;
+        margin-bottom: 12px;
+    }
+    .kontak-info p {
+        font-size: 0.95rem; line-height: 1.75;
+        color: var(--muted); margin-bottom: 40px;
+    }
+
+    .contact-list { display: flex; flex-direction: column; gap: 16px; }
+    .contact-item {
+        display: flex; align-items: flex-start; gap: 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+        transition: all 0.2s;
+    }
+    .contact-item:hover { border-color: rgba(124,106,247,0.35); }
+    .contact-icon {
+        font-size: 1.5rem;
+        background: rgba(124,106,247,0.1);
+        border-radius: 10px;
+        width: 48px; height: 48px;
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+    }
+    .contact-text {}
+    .contact-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 2px; }
+    .contact-val { font-weight: 600; font-size: 0.95rem; }
+
+    /* MAP */
+    .location-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px;
+        margin-top: 20px;
+    }
+    .location-card h3 {
+        font-family: 'Syne', sans-serif;
+        font-weight: 700; margin-bottom: 12px;
+    }
+    .location-detail { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+    /* HOURS */
+    .hours-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px;
+    }
+    .hours-card h3 {
+        font-family: 'Syne', sans-serif;
+        font-weight: 700; margin-bottom: 16px;
+    }
+    .hours-row {
+        display: flex; justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.88rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: var(--muted); }
+    .hours-time { font-weight: 500; }
+    .hours-time.closed { color: #ef4444; }
+    .hours-time.open { color: #4ade80; }
+
+    /* FAQ PANEL */
+    .faq-section { padding-top: 60px; border-top: 1px solid var(--border); padding-bottom: 60px; }
+    .faq-section h2 {
+        font-family: 'Syne', sans-serif;
+        font-size: 1.6rem; font-weight: 800; margin-bottom: 28px;
+    }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .faq-item {
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); padding: 22px;
+    }
+    .faq-q { font-weight: 600; margin-bottom: 8px; font-size: 0.92rem; }
+    .faq-a { color: var(--muted); font-size: 0.86rem; line-height: 1.6; }
+
+    @media (max-width: 768px) {
+        .kontak-layout { grid-template-columns: 1fr; }
+        .faq-grid { grid-template-columns: 1fr; }
+    }
+</style>
+
+<div class="page-header">
+    <h1>Hubungi <span style="color:var(--accent)">Kami</span></h1>
+    <p>Kami siap membantu Anda menemukan produk yang tepat.</p>
+</div>
+
+<div class="kontak-layout">
+    <!-- LEFT -->
+    <div class="kontak-info">
+        <h2>Informasi Kontak</h2>
+        <p>Tim kami siap melayani pertanyaan, konsultasi produk, maupun keluhan dengan cepat dan profesional.</p>
+
+        <div class="contact-list">
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <div class="contact-text">
+                    <div class="contact-label">Telepon</div>
+                    <div class="contact-val">+62 812-3456-7890</div>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <div class="contact-text">
+                    <div class="contact-label">WhatsApp</div>
+                    <div class="contact-val">+62 812-3456-7890</div>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📧</div>
+                <div class="contact-text">
+                    <div class="contact-label">Email</div>
+                    <div class="contact-val">halo@techkatalog.id</div>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📸</div>
+                <div class="contact-text">
+                    <div class="contact-label">Instagram</div>
+                    <div class="contact-val">@techkatalog.id</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+        <div class="hours-card">
+            <h3>🕐 Jam Operasional</h3>
+            <div class="hours-row">
+                <span class="hours-day">Senin – Jumat</span>
+                <span class="hours-time open">08.00 – 20.00 WIB</span>
+            </div>
+            <div class="hours-row">
+                <span class="hours-day">Sabtu</span>
+                <span class="hours-time open">09.00 – 18.00 WIB</span>
+            </div>
+            <div class="hours-row">
+                <span class="hours-day">Minggu & Hari Libur</span>
+                <span class="hours-time closed">Tutup</span>
+            </div>
+        </div>
+
+        <div class="location-card">
+            <h3>📍 Alamat Toko</h3>
+            <div class="location-detail">
+                Jl. Teknologi No. 88, Kec. Medan Baru<br>
+                Kota Medan, Sumatera Utara 20154<br><br>
+                <strong>Landmark:</strong> Dekat Universitas Sumatera Utara (USU), sebelah Bank BNI Cabang Padang Bulan.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-section">
+    <h2>Pertanyaan Umum</h2>
+    <div class="faq-grid">
+        <div class="faq-item">
+            <div class="faq-q">Apakah ada garansi untuk semua produk?</div>
+            <div class="faq-a">Ya, semua produk di TechKatalog dilengkapi garansi resmi minimal 1 tahun dari distributor atau produsen.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Berapa lama proses pengiriman?</div>
+            <div class="faq-a">Pengiriman ke seluruh Indonesia memakan waktu 1–5 hari kerja tergantung lokasi tujuan. Tersedia juga pengiriman same-day untuk area Medan.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Apakah bisa melakukan pengembalian produk?</div>
+            <div class="faq-a">Produk dapat dikembalikan dalam 7 hari setelah diterima jika terdapat kerusakan atau cacat pabrik, dengan syarat dan ketentuan yang berlaku.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Metode pembayaran apa saja yang diterima?</div>
+            <div class="faq-a">Kami menerima transfer bank, dompet digital (GoPay, OVO, DANA), kartu kredit/debit, dan COD untuk area Medan.</div>
+        </div>
+    </div>
+</section>
+{% endblock %}
